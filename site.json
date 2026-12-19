@@ -1,0 +1,424 @@
+{
+  "site": {
+    "name": "Omidiora Oluwakemi",
+    "url": "https://www.example.com",
+    "role": "Personal Brand & Social Media Strategist and Creator Educator",
+    "locale": "en_NG",
+    "country": "Nigeria",
+    "title": "Personal Brand & Social Media Strategist | Omidiora Oluwakemi",
+    "description": "Personal brand and social media strategist and creator educator. Book a Clarity Session, join the 4-week brand program, or get a done-for-you content strategy.",
+    "keywords": "personal brand strategist, social media strategist, personal branding for creators, creator educator, social media strategy, 30-day content plan, personal brand clarity session, 4-week brand program, done-for-you social media strategy, profile optimization, Theglobaloluwakemi, personal branding coach Nigeria",
+    "ogImage": "images/og-image.jpg",
+    "stageName": "Theglobaloluwakemi"
+  },
+  "nav": {
+    "links": [
+      {
+        "label": "The problem",
+        "href": "#problem"
+      },
+      {
+        "label": "Work with me",
+        "href": "#work"
+      },
+      {
+        "label": "About",
+        "href": "#about"
+      },
+      {
+        "label": "Results",
+        "href": "#results"
+      },
+      {
+        "label": "FAQ",
+        "href": "#faq"
+      },
+      {
+        "label": "Contact",
+        "href": "#contact"
+      }
+    ],
+    "button": "Book a Clarity Session"
+  },
+  "hero": {
+    "eyebrow": "Oluwakemi Omidiora · Personal Brand & Social Media Strategist and Creator Educator",
+    "headline": "Personal branding isn't for celebrities. It's for you.",
+    "subheadline": "I help growing creators and founders find clarity, show up consistently, and build a brand people recognize, starting exactly where they are.",
+    "primaryButton": "Book a Clarity Session",
+    "secondaryButton": "See how it works",
+    "trustLine": "30+ personal brands built",
+    "photoAlt": "Omidiora Oluwakemi, personal brand and social media strategist and creator educator",
+    "altHeadline": "Become the name people think of first in your niche.",
+    "reviewsLabel": "What clients say"
+  },
+  "proof": [
+    "30+ personal brands built",
+    "One session, one clear direction",
+    "For creators, founders and young professionals",
+    "Beginners welcome"
+  ],
+  "problem": {
+    "eyebrow": "For creators, founders and young professionals",
+    "headline": "You know your stuff. You just don't know what to say.",
+    "points": [
+      "You open the app, stare at the screen, and have no idea what to post.",
+      "You feel like you're not polished enough, famous enough, or ready enough.",
+      "You post, but if someone asked what you're known for, you couldn't say.",
+      "You watch people with less experience get noticed, and wonder what they have that you don't.",
+      "You show up for a week, get quiet, then disappear for a month."
+    ],
+    "closing": "Sound familiar? It's not a talent problem. It's a clarity problem."
+  },
+  "reframe": {
+    "headline": "You don't need a bigger audience. You need clarity.",
+    "paragraphs": [
+      "Most people think personal branding starts with a perfect feed, a logo, or a following. It doesn't.",
+      "It starts with knowing what you stand for, who you stand for, and what you want to be known for. Once that's clear, knowing what to say gets easier, and showing up stops feeling like guesswork.",
+      "That's exactly what I help you find."
+    ],
+    "button": "Book a Clarity Session"
+  },
+  "offer": {
+    "eyebrow": "How the Clarity Session works",
+    "headline": "One session. One clear direction.",
+    "name": "Personal Brand Clarity Session",
+    "duration": "90-minute",
+    "steps": [
+      {
+        "title": "Book your session",
+        "text": "Pick a time that works for you."
+      },
+      {
+        "title": "Complete a short assessment",
+        "text": "After booking, you answer a few questions so I know you before we meet."
+      },
+      {
+        "title": "We get clear together",
+        "text": "In our 90-minute call, we dig into your real story and expertise, find what's worth saying, and help you commit to one focus."
+      }
+    ],
+    "leaveWithTitle": "You'll leave with:",
+    "leaveWith": [
+      "A clear statement of what you stand for",
+      "Who you're building your brand for",
+      "The topics you can talk about with confidence",
+      "A simple plan to start showing up consistently"
+    ],
+    "honestNote": "An honest note: I can't promise followers, clients or income, because nobody honestly can. What I can promise is clarity, and a way to show up for your brand without second-guessing yourself.",
+    "button": "Book your Clarity Session"
+  },
+  "about": {
+    "headline": "Hi, I'm Oluwakemi.",
+    "paragraphs": [
+      "I'm a Personal Brand and Social Media Strategist and a Creator Educator, on a mission to change how people see personal branding.",
+      "I teach personal branding, build social media strategies, and help creators, founders and professionals turn what they know into a brand people recognize. You don't need to be famous or have the perfect aesthetic to start. I've helped 30+ people do exactly that, and I'll help you do the same, starting exactly where you are.",
+      "Online, you'll find me as Theglobaloluwakemi.",
+      "[Add one personal detail: your own story, or why you care about this work.]"
+    ],
+    "photoAlt": "Oluwakemi Omidiora, personal brand and social media strategist and creator educator"
+  },
+  "results": {
+    "headline": "What happens when you get clear.",
+    "testimonials": [
+      {
+        "quote": "Working with Oluwakemi gave me a better understanding of how to communicate my value professionally. She helped me identify what needed improvement in my personal brand and how to position myself more intentionally on LinkedIn. Her approach was thoughtful, practical, and easy to understand. I particularly appreciated how she simplified things I had struggled to figure out on my own.",
+        "short": "She helped me identify what needed improvement in my personal brand and how to position myself more intentionally on LinkedIn.",
+        "name": "Sarah Ebhodaghe",
+        "role": "Digital Marketer",
+        "country": "Nigeria"
+      },
+      {
+        "quote": "Oluwakemi understands that social media is more than just posting content. She brings structure, creativity, and strategy into the process. Her ability to understand a brand's needs and translate them into practical content ideas is impressive. Working with her made managing my online presence feel more intentional and organised.",
+        "short": "Working with her made managing my online presence feel more intentional and organised.",
+        "name": "Jolasun Mercy Adenike",
+        "role": "Business Owner, The Meat Girl Hub",
+        "country": "Nigeria"
+      },
+      {
+        "quote": "One thing I appreciate about Oluwakemi is her attention to detail and genuine commitment to helping people communicate their value. She doesn't just give suggestions; she takes time to explain the reasoning behind them. Her knowledge of personal branding and positioning is evident in the way she approaches her work. I would gladly recommend her to anyone looking to build a more recognisable professional brand.",
+        "short": "She doesn't just give suggestions; she takes time to explain the reasoning behind them.",
+        "name": "Forbi Anna Unigietoh",
+        "role": "Founder, PCOS Diaries with Marquise",
+        "country": "Nigeria"
+      },
+      {
+        "quote": "My experience working with Oluwakemi was a refreshing one. She has a way of breaking down ideas and making the next steps clearer. I found her approachable, resourceful, and committed to delivering value. Beyond her knowledge, her willingness to listen, understand the bigger picture, and offer thoughtful recommendations made the experience worthwhile.",
+        "short": "She has a way of breaking down ideas and making the next steps clearer.",
+        "name": "Fadiora Olawunmi",
+        "role": "Singles counsellor",
+        "country": "Nigeria"
+      }
+    ]
+  },
+  "audience": {
+    "headline": "Who this is for",
+    "forTitle": "This is for you if:",
+    "for": [
+      "You're a creator, founder or young professional with a skill or knowledge to share",
+      "You want clarity before you create more content",
+      "You're a beginner and don't feel \"ready\" yet",
+      "You're willing to show up consistently once you know your direction"
+    ],
+    "notTitle": "This is not for you if:",
+    "not": [
+      "You're waiting to be famous or perfect before you start",
+      "You want overnight followers or guaranteed income",
+      "You want someone to build your brand without any input from you"
+    ]
+  },
+  "faq": {
+    "headline": "Questions people ask before booking",
+    "items": [
+      {
+        "q": "What is a personal brand clarity session?",
+        "a": "It's a one-on-one call where we work out what you stand for, who you're building your brand for, and what you want to be known for. You leave with a clear statement, a list of topics you can talk about with confidence, and a simple plan to start showing up consistently."
+      },
+      {
+        "q": "What's the difference between the Clarity Session, the 4-Week Brand Program and the Done-for-You Social Media Strategy?",
+        "a": "The Clarity Session is one call to find your direction. The 4-Week Brand Program is done with you: we work together every week on your positioning, your content, your posting rhythm and your profile. The Done-for-You Social Media Strategy is built for you: you tell me about your work and I create the plan, from brand audit and content pillars to a 30-day content plan and profile optimization."
+      },
+      {
+        "q": "How do I book, and what does it cost?",
+        "a": "Tap any Book button to open my booking link and pick a time that works for you. You'll see the full details, including pricing, there before you confirm anything."
+      },
+      {
+        "q": "Who is personal branding for?",
+        "a": "Creators, founders and young professionals who have a skill or knowledge to share. You don't need to be famous, polished or have a big following. Beginners are welcome."
+      },
+      {
+        "q": "Will you get me followers, clients or income?",
+        "a": "No, and nobody honestly can. What I can promise is clarity, and a way to show up for your brand without second-guessing yourself."
+      },
+      {
+        "q": "What happens after I book?",
+        "a": "You complete a short assessment so I know you before we meet. Then we get on a call, dig into your real story and expertise, and commit to one focus."
+      }
+    ]
+  },
+  "cta": {
+    "headline": "Start where you are.",
+    "text": "You don't need more followers, a bigger budget, or the perfect aesthetic. You just need to know what you want to be known for.",
+    "closing": "Let's find it together.",
+    "button": "Book your Clarity Session"
+  },
+  "contact": {
+    "headline": "Let's talk",
+    "bookingLink": "[Your booking link]",
+    "email": "omidioraoluwakemi6@gmail.com",
+    "whatsapp": "[Your number]",
+    "clarityLink": "https://selar.com/i9r3431t41"
+  },
+  "footer": {
+    "copy": "Omidiora Oluwakemi · Personal Brand & Social Media Strategist and Creator Educator"
+  },
+  "social": {
+    "facebook": "https://www.facebook.com/share/1Bs7FtofF5/",
+    "instagram": "https://www.instagram.com/the_global_oluwakemi",
+    "linkedin": "https://www.linkedin.com/in/oluwakemi-ogunjobi-omidiora"
+  },
+  "wall": {
+    "headline": "Messages from people I've taught",
+    "text": "Notes and comments sent after sessions, classes and posts. Tap any one to read it in full."
+  },
+  "portfolio": [
+    {
+      "image": "images/proof/sarah-1.webp",
+      "width": 667,
+      "height": 889,
+      "alt": "Message from a client thanking Oluwakemi for a session and describing how she finally has clarity on her brand direction and niche"
+    },
+    {
+      "image": "images/proof/sarah-2.webp",
+      "width": 667,
+      "height": 1045,
+      "alt": "Second part of the client's message: she felt lighter, more confident and no longer confused about her next steps"
+    },
+    {
+      "image": "images/proof/amarachi.webp",
+      "width": 720,
+      "height": 476,
+      "alt": "Comment from Amarachi Innocentia praising the clear space for creatives to learn about clarity, positioning and consistency"
+    },
+    {
+      "image": "images/proof/camera-on.webp",
+      "width": 667,
+      "height": 668,
+      "alt": "Message from a Camera On class participant who shared her personal brand statement about handcrafted beaded fashion"
+    },
+    {
+      "image": "images/proof/global-kemi.webp",
+      "width": 667,
+      "height": 327,
+      "alt": "Message thanking Oluwakemi for the clarity she brought to things the sender didn't understand before"
+    },
+    {
+      "image": "images/proof/aunty-kemi.webp",
+      "width": 667,
+      "height": 332,
+      "alt": "Message from a participant who realised her content was cluttered and will now stick to one focus"
+    },
+    {
+      "image": "images/proof/prep-class.webp",
+      "width": 635,
+      "height": 516,
+      "alt": "Message from a participant who enjoyed the prep class on personal branding and positioning"
+    },
+    {
+      "image": "images/proof/tonights-lessons.webp",
+      "width": 667,
+      "height": 494,
+      "alt": "Message thanking Oluwakemi for lessons on personal branding and praising her clarity"
+    },
+    {
+      "image": "images/proof/zaki.webp",
+      "width": 667,
+      "height": 433,
+      "alt": "Message from Zaki Josiah thanking Oluwakemi for the value shared in the Camera On group"
+    },
+    {
+      "image": "images/proof/life-coach.webp",
+      "width": 667,
+      "height": 416,
+      "alt": "Comment from a follower saying her approach to branding and consistency is inspiring"
+    },
+    {
+      "image": "images/proof/chidinma.webp",
+      "width": 667,
+      "height": 311,
+      "alt": "Comment from Chidinma H. Emeka about consistency and content rotation building authority"
+    },
+    {
+      "image": "images/proof/adegoke.webp",
+      "width": 659,
+      "height": 270,
+      "alt": "Comment from Adegoke Joyous calling Oluwakemi's content informative and engaging"
+    },
+    {
+      "image": "images/proof/uyai-abasi.webp",
+      "width": 667,
+      "height": 252,
+      "alt": "Comment from Uyai-Abasi Stephen admiring Oluwakemi's vibrant energy and effort"
+    },
+    {
+      "image": "images/proof/vera.webp",
+      "width": 659,
+      "height": 248,
+      "alt": "Comment from Vera Lami Usman saying Oluwakemi is part of the reason she is still creating content"
+    }
+  ],
+  "feed": {
+    "label": "Client reviews and messages",
+    "pause": "Pause scrolling",
+    "play": "Play scrolling"
+  },
+  "work": {
+    "headline": "Work with me",
+    "text": "Pick the level of support that fits where you are.",
+    "tiers": [
+      {
+        "name": "Personal Brand Clarity Session",
+        "kind": "",
+        "text": "Not sure what to say or who you're building for? One session to help you find your direction.",
+        "button": "Book your Clarity Session",
+        "linkText": "See how it works",
+        "linkHref": "#session",
+        "serviceType": "Personal branding consultation"
+      },
+      {
+        "name": "Start Where You Are: 4-Week Brand Program",
+        "kind": "Done with you",
+        "text": "For creators, founders and professionals who are ready to be the first choice in their field. We work together every week, and you leave with a brand you've actually built.",
+        "button": "Book a call",
+        "serviceType": "Personal branding program",
+        "weeks": [
+          {
+            "title": "Positioning",
+            "paragraphs": [
+              "We stop guessing and get clear on what you actually stand for and who you want to be known by.",
+              "You'll put it into words, one clear line you can say without second-guessing."
+            ],
+            "leave": "You leave with your positioning statement, ready to go on your profile."
+          },
+          {
+            "title": "What to say",
+            "paragraphs": [
+              "You already have a story and expertise worth sharing; you just haven't looked at them properly yet.",
+              "We dig them out together and turn them into content topics you can speak on with confidence."
+            ],
+            "leave": "You leave with your content pillars and a list of ideas, so you never stare at a blank screen again."
+          },
+          {
+            "title": "Show up",
+            "paragraphs": [
+              "You don't need a perfect posting schedule, you need one you can keep.",
+              "We build a simple system around your real life, with your first week of content planned."
+            ],
+            "leave": "You leave with a rhythm you can maintain and your first posts out in the world."
+          },
+          {
+            "title": "Get recognized",
+            "paragraphs": [
+              "We make sure that when someone lands on your profile, they instantly get what you're about.",
+              "Your headline, bio and content all say the same thing, backed by proof of your work."
+            ],
+            "leave": "You leave with a clear plan for your next 30 days, so you can keep going on your own."
+          }
+        ]
+      },
+      {
+        "name": "Done-for-You Social Media Strategy",
+        "kind": "Built for you",
+        "text": "You tell me about your work, and I create the plan: from brand audit, positioning and content pillars to a 30-day content plan and profile optimization.",
+        "button": "Book a call",
+        "serviceType": "Social media strategy"
+      }
+    ],
+    "also": "Also available: profile audits, account setup and optimization, content creation support."
+  },
+  "book": {
+    "title": "Book your Clarity Session",
+    "intro": "Fill in this short form so I know you before we meet. It takes about 3 minutes. When you send it, you'll pick the day and time that suit you.",
+    "steps": [
+      "Fill the form",
+      "Pick your day and time",
+      "Get clear"
+    ],
+    "serviceLabel": "What would you like to book?",
+    "challengesLabel": "Tick everything that sounds like you right now",
+    "challenges": [
+      "I open the app and have no idea what to post",
+      "I don't feel polished, famous or ready enough",
+      "I post, but I couldn't say what I'm known for",
+      "I watch people with less experience get noticed",
+      "I show up for a week, then disappear for a month",
+      "I'm not sure who I'm building my brand for"
+    ],
+    "platformsLabel": "Where do you show up (or want to show up)?",
+    "platforms": [
+      "Instagram",
+      "LinkedIn",
+      "Facebook",
+      "TikTok",
+      "X (Twitter)",
+      "YouTube",
+      "Other"
+    ],
+    "goalLabel": "What do you want to be clear on after our session?",
+    "consent": "I agree that my answers can be used to prepare for my session.",
+    "submit": "Send and pick my time",
+    "thanks": {
+      "title": "Thank you, your form is in.",
+      "text": "One last step: choose the day and time that work for you.",
+      "checklistTitle": "Before your session",
+      "checklist": [
+        "Pick your day and time below",
+        "Check your email for a confirmation",
+        "Have your profile links ready",
+        "Think of the one thing you want to leave the session clear on"
+      ],
+      "calendarButton": "Pick your day and time",
+      "noCalendar": "Your details are in. I'll reach out soon to confirm a day and time with you.",
+      "afterNote": ""
+    }
+  }
+}

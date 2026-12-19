@@ -1,19 +1,13 @@
-# Omidiora Oluwakemi, personal brand website
+# Omidiora Oluwakemi website
 
-Static site with a built-in CMS. Fonts (Instrument Serif, Plus Jakarta Sans, Space Mono) are included in `fonts/`, so nothing loads from outside. No frameworks, fast on mobile data, and fully readable by Google.
+Plain HTML/CSS/JS. No build step.
 
-## Go live (about 10 minutes, free)
-1. Create a GitHub repo and upload this folder. Branch must be `main`.
-2. On Netlify: Add new site > Import from GitHub. Build settings are picked up from `netlify.toml`.
-3. Site settings > Identity > Enable. Then Identity > Services > Enable Git Gateway. Invite yourself by email.
-4. Open `yourdomain/admin/` and log in. Edit any text, add testimonials, paste your booking link, email, WhatsApp, LinkedIn and Instagram. Saving rebuilds the site.
-5. Connect your own domain, then in the CMS under "Site and SEO" set the live website address. In `admin/config.yml` change `site_url` and `display_url` to match.
+## Deploy
+1. Upload everything in this folder to a GitHub repo (index.html must sit at the top level).
+2. Vercel -> Add New -> Project -> import the repo. Framework Preset: Other. Leave Build Command and Output Directory empty. Deploy.
 
-## Get found on Google
-- Go to Google Search Console, add your domain, and submit `yourdomain/sitemap.xml`.
-- Create a free Google Business Profile (service-area business) and link it to the site.
-- Use the same name, title and links on Instagram, LinkedIn and TikTok bios, and link to the site.
-- Add real testimonials. The Results section appears automatically once one exists.
+## Booking form
+Submissions are emailed to omidioraoluwakemi6@gmail.com. The first time anyone submits, FormSubmit sends that inbox a one-time "Activate" email. Click it once, and every booking after that arrives normally.
 
-## Editing without the CMS
-All copy lives in `content/site.json`. Run `node build.js` and publish the `dist/` folder.
+## Before going live
+Replace https://www.example.com with the real domain in index.html, book/, sitemap.xml and robots.txt (find and replace), then add the domain in Google Search Console.

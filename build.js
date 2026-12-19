@@ -17,11 +17,17 @@ const real = (s) => (isPlaceholder(s) ? '' : s.trim());
 const siteUrl = c.site.url.replace(/\/+$/, '');
 const abs = (p) => `${siteUrl}/${p.replace(/^\/+/, '')}`;
 
-const booking = real(c.contact.bookingLink);
-const bookingHref = booking || '#contact';
-const bookingAttrs = booking ? ' target="_blank" rel="noopener"' : '';
-const cta = (label, cls = 'btn btn-gold') =>
-  `<a class="${cls}" href="${esc(bookingHref)}"${bookingAttrs}>${esc(label)}</a>`;
+// Every Book button opens the on-site intake form. The calendar link (Calendly, Cal.com, etc.)
+// is used on the thank-you page, after the form is sent.
+const calendarLink = real(c.contact.bookingLink);
+const cta = (label, cls = 'btn btn-gold', service = '') =>
+  `<a class="${cls}" href="book/${service ? `?service=${encodeURIComponent(service)}` : ''}">${esc(label)}</a>`;
+// The Clarity Session buttons go straight to Selar (new tab) when a link is set; everything else uses the on-site form.
+const clarityLink = real(c.contact.clarityLink);
+const clarityCta = (label, cls = 'btn btn-gold') =>
+  clarityLink
+    ? `<a class="${cls}" href="${esc(clarityLink)}" target="_blank" rel="noopener">${esc(label)}</a>`
+    : cta(label, cls, c.work.tiers[0] && c.work.tiers[0].name);
 
 const testimonials = (c.results.testimonials || []).filter((t) => !isPlaceholder(t.quote));
 const hasResults = testimonials.length > 0;
@@ -136,11 +142,13 @@ const logoSvg = `<svg class="badge-svg" viewBox="0 0 200 200" aria-hidden="true"
 const header = `
 <header class="site-header" id="top">
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="${esc(c.site.name)}, home">${esc(c.site.name)}</a>
+    <div class="brand-wrap">
+      <a class="brand" href="#top" aria-label="${esc(c.site.name)}, home">${esc(c.site.name)}</a>
+      ${socialNav}
+    </div>
     <nav id="primary-nav" class="nav-links" aria-label="Main">
       ${navLinks.map((l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join('\n      ')}
-      ${socialNav}
-      ${cta(c.nav.button, 'btn btn-green nav-cta')}
+      ${clarityCta(c.nav.button, 'btn btn-green nav-cta')}
     </nav>
     <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
   </div>
@@ -184,7 +192,7 @@ const hero = `
     </h1>
     <p class="lede">${esc(c.hero.subheadline)}</p>
     <div class="btn-row">
-      ${cta(c.hero.primaryButton, 'btn btn-green btn-lg')}
+      ${clarityCta(c.hero.primaryButton, 'btn btn-green btn-lg')}
       <a class="btn btn-outline btn-lg" href="#work">${esc(c.hero.secondaryButton)}</a>
     </div>
     <p class="trust"><span class="dot" aria-hidden="true"></span>${esc(c.hero.trustLine)}</p>
@@ -229,7 +237,7 @@ const reframe = `
     <h2 id="reframe-title" class="display">${esc(c.reframe.headline)}</h2>
     <div class="reframe-text">
       ${c.reframe.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('\n      ')}
-      ${cta(c.reframe.button, 'btn btn-gold btn-lg')}
+      ${clarityCta(c.reframe.button, 'btn btn-gold btn-lg')}
     </div>
   </div>
 </section>`;
@@ -237,7 +245,7 @@ const reframe = `
 const tierBlock = (t, i) => {
   const featured = Array.isArray(t.weeks) && t.weeks.length;
   const head = `<div class="tier-head"><span class="tier-n">${i + 1}</span><div><h3>${esc(t.name)}</h3>${t.kind ? `<p class="tier-kind">${esc(t.kind)}</p>` : ''}</div></div>`;
-  const links = `<div class="tier-actions">${cta(t.button, featured ? 'btn btn-gold btn-lg' : 'btn btn-green btn-lg')}${
+  const links = `<div class="tier-actions">${i === 0 ? clarityCta(t.button, featured ? 'btn btn-gold btn-lg' : 'btn btn-green btn-lg') : cta(t.button, featured ? 'btn btn-gold btn-lg' : 'btn btn-green btn-lg', t.name)}${
     t.linkHref ? `<a class="tier-link" href="${esc(t.linkHref)}">${esc(t.linkText)}</a>` : ''
   }</div>`;
   const weeks = featured
@@ -285,7 +293,7 @@ const offer = `
         <ul class="ticks">
           ${c.offer.leaveWith.map((l) => `<li>${esc(l)}</li>`).join('\n          ')}
         </ul>
-        ${cta(c.offer.button, 'btn btn-green btn-block btn-lg')}
+        ${clarityCta(c.offer.button, 'btn btn-green btn-block btn-lg')}
         <p class="note">${esc(c.offer.honestNote)}</p>
       </div>
     </div>
@@ -377,12 +385,12 @@ const finalCta = `
     <h2 id="final-title" class="display">${esc(c.cta.headline)}</h2>
     <p>${esc(c.cta.text)}</p>
     <p class="final-close">${esc(c.cta.closing)}</p>
-    ${cta(c.cta.button, 'btn btn-gold btn-lg')}
+    ${clarityCta(c.cta.button, 'btn btn-gold btn-lg')}
   </div>
 </section>`;
 
 const contactItems = [
-  booking && `<li><span>Booking</span><a href="${esc(booking)}" target="_blank" rel="noopener">Book a session</a></li>`,
+  `<li><span>Booking</span>${clarityLink ? `<a href="${esc(clarityLink)}" target="_blank" rel="noopener">Book a Clarity Session</a>` : '<a href="book/">Book a session</a>'}</li>`,
   email && `<li><span>Email</span><a href="mailto:${esc(email)}">${esc(email)}</a></li>`,
   waDigits && `<li><span>WhatsApp</span><a href="https://wa.me/${waDigits}" target="_blank" rel="noopener">${esc(whatsapp)}</a></li>`,
   facebookUrl && `<li><span>Facebook</span><a href="${esc(facebookUrl)}" target="_blank" rel="noopener me">Follow on Facebook</a></li>`,
@@ -433,7 +441,7 @@ const page = `<!DOCTYPE html>
 <meta name="twitter:image" content="${abs(c.site.ogImage)}">
 
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/plus-jakarta-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" href="images/kemi-800.webp" imagesrcset="images/kemi-480.webp 480w, images/kemi-800.webp 800w, images/kemi-1024.webp 1024w" imagesizes="(min-width: 900px) 460px, 86vw">
 <link rel="stylesheet" href="css/styles.css">
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
@@ -461,6 +469,143 @@ ${contact}
 </html>
 `;
 
+
+// ---------- booking pages (form, then thank-you with calendar) ----------
+const bk = c.book;
+const calHost = (() => { try { return new URL(calendarLink).hostname.replace(/^www\./, ''); } catch (e) { return ''; } })();
+const embeddable = ['calendly.com', 'cal.com', 'zcal.co', 'savvycal.com', 'tidycal.com', 'youcanbook.me', 'acuityscheduling.com', 'as.me', 'calendar.google.com', 'hubspot.com', 'meetings.hubspot.com'];
+const canEmbed = calHost && embeddable.some((h) => calHost === h || calHost.endsWith('.' + h));
+
+const bookHead = (title, depth, noindexAlso = true) => `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)} | ${esc(c.site.name)}</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0d3523">
+<link rel="icon" href="${depth}images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="${depth}fonts/figtree-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${depth}css/styles.css">
+</head>
+<body class="book-page">`;
+const bookHeader = (depth) => `
+<header class="site-header is-scrolled">
+  <div class="wrap nav">
+    <div class="brand-wrap">
+      <a class="brand" href="${depth || './'}" aria-label="${esc(c.site.name)}, home">${esc(c.site.name)}</a>
+      ${socialNav}
+    </div>
+    <a class="btn btn-gold nav-cta" href="${depth || './'}">Back to site</a>
+  </div>
+</header>`;
+const stepper = (active) => `<ol class="stepper" aria-label="Booking steps">${bk.steps
+  .map((t, i) => `<li class="${i < active ? 'is-done' : i === active ? 'is-active' : ''}"${i === active ? ' aria-current="step"' : ''}><span>${i + 1}</span>${esc(t)}</li>`)
+  .join('')}</ol>`;
+const chips = (name, items, type = 'checkbox', required = false) =>
+  `<div class="chips">${items
+    .map(
+      (t, i) =>
+        `<label class="chip"><input type="${type}" name="${name}" value="${esc(t)}"${required && i === 0 ? ' required' : ''}><span>${esc(t)}</span></label>`
+    )
+    .join('')}</div>`;
+
+const bookPage = `${bookHead(bk.title, '../')}
+${bookHeader('../')}
+<main>
+  <section class="book-top">
+    <div class="wrap">
+      ${stepper(0)}
+      <h1>${esc(bk.title)}</h1>
+      <p class="lede">${esc(bk.intro)}</p>
+    </div>
+  </section>
+  <section class="book-body">
+    <div class="wrap">
+      <form class="book-form" name="clarity-intake" method="POST" action="/book/thank-you/" data-email="${esc(real(c.contact.email) || '')}" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="clarity-intake">
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+        <fieldset>
+          <legend>About you</legend>
+          <div class="field"><label for="fullName">Full name</label><input id="fullName" name="fullName" type="text" autocomplete="name" required></div>
+          <div class="field-row">
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="whatsapp">WhatsApp number</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+234 …" required></div>
+          </div>
+          <div class="field"><label for="role">What do you do?</label><input id="role" name="role" type="text" placeholder="For example: fashion designer, founder, student, coach" required></div>
+          <div class="field"><label for="profile">Your main profile link or handle</label><input id="profile" name="profile" type="text" placeholder="Instagram, LinkedIn or any page where people find you"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>${esc(bk.serviceLabel)}</legend>
+          ${chips('service', c.work.tiers.map((t) => t.name), 'radio', true)}
+        </fieldset>
+
+        <fieldset>
+          <legend>${esc(bk.challengesLabel)}</legend>
+          ${chips('challenges', bk.challenges)}
+        </fieldset>
+
+        <fieldset>
+          <legend>${esc(bk.platformsLabel)}</legend>
+          ${chips('platforms', bk.platforms)}
+        </fieldset>
+
+        <fieldset>
+          <legend>${esc(bk.goalLabel)}</legend>
+          <div class="field"><label class="sr-only" for="goal">${esc(bk.goalLabel)}</label><textarea id="goal" name="goal" rows="5" required></textarea></div>
+        </fieldset>
+
+        <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>${esc(bk.consent)}</span></label>
+        <button class="btn btn-green btn-lg btn-block" type="submit">${esc(bk.submit)}</button>
+        <p class="form-note">Prefer to talk first? ${email ? `Email <a href="mailto:${esc(email)}">${esc(email)}</a>` : 'Message me on any of the social links above'}.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="../js/book.js" defer></script>
+</body>
+</html>
+`;
+
+const th = bk.thanks;
+const thanksPage = `${bookHead(th.title, '../../')}
+${bookHeader('../../')}
+<main>
+  <section class="book-top">
+    <div class="wrap">
+      ${stepper(1)}
+      <h1>${esc(th.title)}</h1>
+      <p class="lede">${esc(th.text)}</p>
+    </div>
+  </section>
+  <section class="book-body">
+    <div class="wrap thanks-grid">
+      <aside class="check-card">
+        <h2>${esc(th.checklistTitle)}</h2>
+        <ul class="todo">
+          ${th.checklist.map((t, i) => `<li><label class="chip"><input type="checkbox"${i === 0 ? '' : ''}><span>${esc(t)}</span></label></li>`).join('\n          ')}
+        </ul>
+        ${real(th.afterNote) ? `<p class="after-note">${esc(th.afterNote)}</p>` : ''}
+      </aside>
+      <div class="cal-card">
+        ${
+          calendarLink
+            ? `${canEmbed ? `<iframe class="cal-frame" id="cal-frame" title="Pick a day and time" data-src="${esc(calendarLink)}" loading="lazy"></iframe>` : ''}
+        <a class="btn btn-gold btn-lg${canEmbed ? ' cal-alt' : ''}" id="cal-link" href="${esc(calendarLink)}" target="_blank" rel="noopener">${esc(th.calendarButton)}</a>`
+            : `<p class="no-cal">${esc(th.noCalendar)}</p>
+        ${waDigits ? `<a class="btn btn-gold btn-lg" href="https://wa.me/${waDigits}" target="_blank" rel="noopener">Message me on WhatsApp</a>` : ''}`
+        }
+      </div>
+    </div>
+  </section>
+</main>
+<script src="../../js/book.js" defer></script>
+</body>
+</html>
+`;
+
 // ---------- write dist ----------
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
@@ -482,6 +627,9 @@ copyDir(path.join(ROOT, 'admin'), path.join(DIST, 'admin'));
 copyDir(path.join(ROOT, 'content'), path.join(DIST, 'content'));
 
 fs.writeFileSync(path.join(DIST, 'index.html'), page);
+fs.mkdirSync(path.join(DIST, 'book', 'thank-you'), { recursive: true });
+fs.writeFileSync(path.join(DIST, 'book', 'index.html'), bookPage);
+fs.writeFileSync(path.join(DIST, 'book', 'thank-you', 'index.html'), thanksPage);
 fs.writeFileSync(
   path.join(DIST, '404.html'),
   `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | ${esc(c.site.name)}</title><link rel="stylesheet" href="/css/styles.css"></head><body class="nf"><main class="nf-main"><h1>This page doesn't exist.</h1><p>Head back and find what you were looking for.</p><a class="btn btn-gold btn-lg" href="/">Go to the homepage</a></main></body></html>`
@@ -496,4 +644,4 @@ fs.writeFileSync(
   `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/images/*\n  Cache-Control: public, max-age=31536000, immutable\n/css/*\n  Cache-Control: public, max-age=86400\n/js/*\n  Cache-Control: public, max-age=86400\n`
 );
 
-console.log(`Built dist/ (${(page.length / 1024).toFixed(1)} KB html) · results section: ${hasResults ? 'shown' : 'hidden (no testimonials yet)'} · booking link: ${booking ? 'set' : 'not set'}`);
+console.log(`Built dist/ (${(page.length / 1024).toFixed(1)} KB html) · results section: ${hasResults ? 'shown' : 'hidden (no testimonials yet)'} · calendar link: ${calendarLink ? 'set' : 'not set'}`);
